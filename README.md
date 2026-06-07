@@ -46,14 +46,21 @@ lookback T=336, and per-sample test MSE/MAE — identical to published PatchTST 
 
 ## Pretrained checkpoints
 
-Seed-42 checkpoints for every (dataset, horizon) setting are attached to the
-GitHub Release of this repository. Unpack into `checkpoints/levers_calendar/`:
+Seed-42 checkpoints for every (dataset, horizon) setting (23 files, 512 MB) are
+attached to the Release of this repository
+(`gatsf_checkpoints_seed42.tar.gz`, tag `v1.0`). Unpack into
+`checkpoints/levers_calendar/`:
 
 ```bash
 mkdir -p checkpoints/levers_calendar
-# download the release assets, then:
+# download the release asset, then:
 tar -xzf gatsf_checkpoints_seed42.tar.gz -C checkpoints/levers_calendar
 ```
+
+If you are reading this through an anonymized proxy that hides releases:
+every checkpoint can be regenerated from scratch with
+`python run_levers_calendar.py --variant fits_cycle` (~2 min per ETTh setting,
+~13 min per ETTm setting on one GPU; bit-reproducible at fixed seed).
 
 `scripts/run_shap_cost.py` and the interpretability examples below read these
 checkpoints directly. All other numbers can be regenerated from scratch with the
