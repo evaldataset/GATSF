@@ -1,0 +1,10 @@
+# Frozen environment used to produce the reported GATSF results.
+# Python 3.10.12, CUDA 12.6, single NVIDIA RTX A6000.
+# Install with: pip install -r requirements.lock.txt
+torch==2.7.1
+pytorch-lightning==2.6.1
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+tensorboard==2.10.0
+pyyaml==6.0

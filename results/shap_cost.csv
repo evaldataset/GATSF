@@ -1,0 +1,11 @@
+dataset,F,method,forwards_per_sample,attr_R2_vs_structural,completeness
+etth2,7,exact_shapley,128,1.0000,1.0000
+etth2,7,kernelshap_64,66,1.0000,1.0000*
+etth2,7,kernelshap_256,258,1.0000,1.0000*
+etth2,7,kernelshap_1024,1026,1.0000,1.0000*
+etth2,7,GATSF_structural,1,1.0000,1.0000
+weather,21,exact_shapley,2097152,infeasible,-
+weather,21,kernelshap_64,66,0.9999,1.0000*
+weather,21,kernelshap_256,258,1.0000,1.0000*
+weather,21,kernelshap_1024,1026,1.0000,1.0000*
+weather,21,GATSF_structural,1,1.0000,1.0000
