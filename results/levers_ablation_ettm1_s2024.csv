@@ -1,0 +1,11 @@
+config,dataset,pred_len,seed,mse,mae
+Full,ettm1,96,2024,0.2904,0.3369
+Full,ettm1,336,2024,0.3658,0.3803
+-Cycle,ettm1,96,2024,0.2893,0.3369
+-Cycle,ettm1,336,2024,0.3641,0.3797
+-FreqBasis,ettm1,96,2024,0.2893,0.3388
+-FreqBasis,ettm1,336,2024,0.3684,0.3818
+-RevIN,ettm1,96,2024,0.2924,0.3384
+-RevIN,ettm1,336,2024,0.3707,0.3826
+LinSkip-only,ettm1,96,2024,0.2910,0.3382
+LinSkip-only,ettm1,336,2024,0.3674,0.3827

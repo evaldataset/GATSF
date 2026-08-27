@@ -1,7 +1,8 @@
 # GATSF: Transparent Generalized Additive Time Series Forecasting
 
-Anonymous code release for the ICDM 2026 submission
-**"Transparent Generalized Additive Time Series Forecasting at Transformer-Level Accuracy"**.
+Official code release for the IEEE ICDM 2026 paper
+**"Transparent Generalized Additive Time Series Forecasting at Transformer-Level Accuracy"**
+by [Suan Lee](https://github.com/suanlab) (Semyung University) and Jinho Kim (Kangwon National University).
 
 GATSF is a fully interpretable multivariate forecaster built on the GA²M framework.
 Its decomposition is **output-equivalent**: summing the per-feature attributions
@@ -57,8 +58,7 @@ mkdir -p checkpoints/levers_calendar
 tar -xzf gatsf_checkpoints_seed42.tar.gz -C checkpoints/levers_calendar
 ```
 
-If you are reading this through an anonymized proxy that hides releases:
-every checkpoint can be regenerated from scratch with
+Every checkpoint can also be regenerated from scratch with
 `python run_levers_calendar.py --variant fits_cycle` (~2 min per ETTh setting,
 ~13 min per ETTm setting on one GPU; bit-reproducible at fixed seed).
 
@@ -74,7 +74,8 @@ commands in the next section (runs are bit-reproducible at fixed seed).
 | NAM / DLinear rows | `python run_interpretable_calendar.py --gpu 0` | `results/interpretable_calendar_split.csv` |
 | GATSM rows | `python run_gatsm_calendar.py --gpu 0 --norm` | `results/gatsm_calendar_split.csv` |
 | PatchTST reproduction (±σ) | `python run_patchtst_calendar.py --gpu 0` | `results/patchtst_calendar_split.csv` |
-| Component ablation | `python run_levers_ablation.py --gpu 0` | `results/levers_ablation.csv` |
+| Component ablation (ETTh2/ETTm2) | `python run_levers_ablation.py --gpu 0` | `results/levers_ablation.csv` |
+| Component ablation (ETTh1/ETTm1, 3 seeds) | `python run_levers_ablation.py --gpu 0 --datasets etth1 ettm1 --seed 42` | `results/levers_ablation_etth1.csv`, `..._ettm1.csv` |
 | Faithfulness (completeness/consistency) | `python run_faithfulness_comparison_final.py --gpu 0` | `results/faithfulness_comparison_final.csv` |
 | SHAP cost accounting | `python scripts/run_shap_cost.py --gpu 1` | `results/shap_cost.csv` |
 
@@ -116,6 +117,23 @@ configuration used in the paper.
 ```bash
 pytest tests/ -v   # 16 tests, includes completeness (R²=1) checks
 ```
+
+## Citation
+
+```bibtex
+@inproceedings{lee2026gatsf,
+  title     = {Transparent Generalized Additive Time Series Forecasting at Transformer-Level Accuracy},
+  author    = {Lee, Suan and Kim, Jinho},
+  booktitle = {IEEE International Conference on Data Mining (ICDM)},
+  year      = {2026}
+}
+```
+
+## Acknowledgment
+
+This work was supported by the Ministry of Science and ICT and the National Research
+Foundation of Korea (NRF) grant funded by the Korean government (MSIT)
+(No. RS-2026-25498341).
 
 ## License
 
